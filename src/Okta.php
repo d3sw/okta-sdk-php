@@ -28,7 +28,7 @@ use Okta\Users\User;
 class Okta
 {
 
-    const VERSION = '1.2.5';
+    const VERSION = '1.2.6';
 
     public function __construct(Client $client = null, DefaultDataStore $dataStore = null)
     {
