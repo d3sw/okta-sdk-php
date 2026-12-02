@@ -44,6 +44,11 @@ class ClientBuilder
     private $configFileLocation = null;
 
     /**
+     * @var \Symfony\Component\Yaml\Parser $yamlParser The parser of the configuration files.
+     */
+    private $yamlParser;
+
+    /**
      * @var ClientInterface $httpClient An instance of an HTTP client to use for communicating with Okta.
      */
     private $httpClient;
