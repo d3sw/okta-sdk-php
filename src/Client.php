@@ -65,6 +65,11 @@ class Client
     private $authorizationMode;
 
     /**
+     * @var DefaultDataStore $dataStore The data store the client talks to the API through.
+     */
+    private $dataStore;
+
+    /**
      * Create a new instance of Client.
      *
      * @param string                    $token

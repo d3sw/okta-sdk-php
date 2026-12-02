@@ -28,7 +28,17 @@ use Okta\Users\User;
 class Okta
 {
 
-    const VERSION = '1.2.6';
+    const VERSION = '1.2.7';
+
+    /**
+     * @var Client $client The client the API is called through.
+     */
+    private $client;
+
+    /**
+     * @var DefaultDataStore $dataStore The data store of the client.
+     */
+    private $dataStore;
 
     public function __construct(Client $client = null, DefaultDataStore $dataStore = null)
     {
