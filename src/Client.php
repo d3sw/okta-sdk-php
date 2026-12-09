@@ -82,10 +82,10 @@ class Client
     public function __construct(
         string $token,
         string $organizationUrl,
-        ClientInterface $httpClient = null,
-        string $integrationUserAgent = null,
-        CacheManager $cacheManager = null,
-        AuthorizationMode $authorizationMode = null
+        ?ClientInterface $httpClient = null,
+        ?string $integrationUserAgent = null,
+        ?CacheManager $cacheManager = null,
+        ?AuthorizationMode $authorizationMode = null
     ) {
         $this->token = $token;
         $this->organizationUrl = $organizationUrl;
