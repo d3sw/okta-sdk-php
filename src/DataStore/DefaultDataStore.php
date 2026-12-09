@@ -86,7 +86,7 @@ class DefaultDataStore
      * @param ClientInterface|NULL $httpClient
      * @param AuthorizationMode|NULL $authorizationMode
      */
-    public function __construct(string $token, string $organizationUrl, ClientInterface $httpClient = null, AuthorizationMode $authorizationMode = null)
+    public function __construct(string $token, string $organizationUrl, ?ClientInterface $httpClient = null, ?AuthorizationMode $authorizationMode = null)
     {
         $this->token = $token;
         $this->organizationUrl = $organizationUrl;
@@ -119,7 +119,7 @@ class DefaultDataStore
      * @param array          $options Any options you want to set.
      * @return object
      */
-    public function instantiate(string $class, \stdClass $properties = null, array $options = [])
+    public function instantiate(string $class, ?\stdClass $properties = null, array $options = [])
     {
         $propertiesArr = array($properties, $options);
 

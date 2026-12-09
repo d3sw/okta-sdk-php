@@ -28,7 +28,7 @@ use Okta\Users\User;
 class Okta
 {
 
-    const VERSION = '1.2.8';
+    const VERSION = '1.2.9';
 
     /**
      * @var Client $client The client the API is called through.
@@ -40,7 +40,7 @@ class Okta
      */
     private $dataStore;
 
-    public function __construct(Client $client = null, DefaultDataStore $dataStore = null)
+    public function __construct(?Client $client = null, ?DefaultDataStore $dataStore = null)
     {
         $this->client = $client ?: Client::getInstance();
         $this->dataStore = $dataStore ?: $this->client->getDataStore();
