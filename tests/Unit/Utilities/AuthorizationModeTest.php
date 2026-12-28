@@ -49,20 +49,13 @@ class AuthorizationModeTest extends TestCase
     $authorizationType->setClientId('myClientId');
     $authorizationType->setScopes('scope1');
     $authorizationType->setPrivateKey('privateKeyString');
-    $authorizationTypeReflection = new ReflectionClass($authorizationType);
-    
-    $reflectClientId = $authorizationTypeReflection->getProperty('clientId');
-    $reflectClientId->setAccessible(true);
-    $clientId = $reflectClientId->getValue($authorizationType);
+    $read = Closure::bind(function (string $property) {
+      return $this->$property;
+    }, $authorizationType, AuthorizationMode::class);
+    $clientId = $read('clientId');
+    $scopes = $read('scopes');
+    $privateKey = $read('privateKey');
 
-    $reflectScopes = $authorizationTypeReflection->getProperty('scopes');
-    $reflectScopes->setAccessible(true);
-    $scopes = $reflectScopes->getValue($authorizationType);
-
-    $reflectPrivateKey = $authorizationTypeReflection->getProperty('privateKey');
-    $reflectPrivateKey->setAccessible(true);
-    $privateKey = $reflectPrivateKey->getValue($authorizationType);
-    
     $this->assertEquals('myClientId', $clientId);
     $this->assertEquals('scope1', $scopes);
     $this->assertEquals('privateKeyString', $privateKey);
