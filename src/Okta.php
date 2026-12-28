@@ -28,7 +28,7 @@ use Okta\Users\User;
 class Okta
 {
 
-    const VERSION = '1.2.12';
+    const VERSION = '1.2.13';
 
     /**
      * @var Client $client The client the API is called through.

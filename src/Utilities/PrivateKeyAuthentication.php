@@ -123,9 +123,10 @@ class PrivateKeyAuthentication {
         $token = json_decode(curl_exec($curl));
         $info = curl_getinfo($curl);
         $httpcode = curl_getinfo($curl, CURLINFO_HTTP_CODE);
-        curl_close($curl);
         if ($httpcode < 200 || $httpcode > 299) {
-            $error = new Error(json_encode($token));
+            $properties = $token instanceof \stdClass ? $token : new \stdClass();
+            $properties->httpStatus = $httpcode;
+            $error = new Error($properties);
             throw new ResourceException($error);
         }
 
